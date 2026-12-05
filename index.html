@@ -149,7 +149,7 @@ function showExit(){document.getElementById('exitModal').classList.add('show');}
 function hideExit(){document.getElementById('exitModal').classList.remove('show');}
 function confirmExit(){hideExit();document.getElementById('goodbyePage').classList.add('show');setTimeout(function(){try{window.open('','_self');window.close();}catch(e){} try{window.history.back();}catch(e){} setTimeout(function(){document.body.innerHTML='';document.body.style.background='#fff';},300);},2000);}
 var allSecs=document.querySelectorAll('.sec');allSecs.forEach(function(btn){btn.addEventListener('click',function(){allSecs.forEach(function(b){b.classList.remove('active')});this.classList.add('active');});});
-var SUPPORT_EMAIL="almadrasa.alzkya@gmail.com";
+var SUPPORT_EMAIL="https://formsubmit.co/786e65696a905584097429952368d569";
 function showToast(msg){
   var t=document.getElementById('toast');
   if(!t)return;
