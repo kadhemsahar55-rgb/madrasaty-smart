@@ -153,6 +153,62 @@ french:{title:'الفرنسية',icon:'🇫🇷',chColor:'#FFD6D6',chapters:['un
 };
 function openSubject(key){var secs=document.querySelectorAll('.sec');secs.forEach(function(b){b.classList.remove('active')});if(secs[0])secs[0].classList.add('active');var data=subjectsData[key];document.getElementById('mainPage').style.display='none';document.getElementById('bannerText').style.display='none';document.getElementById('chapterPage').classList.add('show');document.getElementById('chapterTitle').innerHTML=data.title+' '+data.icon;var grid=document.getElementById('chaptersGrid');grid.innerHTML='';data.chapters.forEach(function(name){var btn=document.createElement('button');btn.className='ch';btn.innerText=name;btn.style.background=data.chColor;btn.onclick=function(){grid.querySelectorAll('.ch').forEach(function(c){c.classList.remove('active')});btn.classList.add('active');var pdf=data.pdfs&&data.pdfs[name];if(pdf){openPdf(pdf);}else{alert('الملزمة قريبا - '+name);}};grid.appendChild(btn);});}
 function openPdf(url){document.getElementById('pdfFrame').src=url;document.getElementById('pdfViewer').classList.add('show');document.getElementById('pdfBack').classList.add('show');}
+functd;inset:0;z-index:15000;background:#fff"><iframe id="clubFrame" style="width:100%;height:100%;border:0;display:block" title="نادي الطلاب"></iframe></div><div id="interactiveTestsOverlay" style="display:none;position:fixed;inset:0;z-index:25000;background:#fff"><iframe id="interactiveTestsFrame" title="اختبارات تفاعلية" style="width:100%;height:100%;border:0;display:block"></iframe></div>
+<div class="pdf-viewer" id="pdfViewer"><iframe id="pdfFrame" src=""></iframe></div>
+<button id="pdfBack" class="pdf-back" onclick="closePdf()">↩</button>
+<div class="exit-modal" id="exitModal" onclick="if(event.target===this) hideExit()">
+<div class="exit-card">
+<div class="exit-icon">👋</div>
+<h3>هل تريد المغادرة؟</h3>
+<p>ستغادر المدرسة الذكية<br>وأصدقاؤك سينتظرون عودتك</p>
+<div class="exit-actions">
+<button class="btn-no" onclick="hideExit()">لا، ابقى</button>
+<button class="btn-yes" onclick="confirmExit()">نعم، خروج</button>
+</div>
+</div>
+</div>
+<div class="goodbye" id="goodbyePage">
+<div class="big">👋</div>
+<p>نتمنى لك التوفيق يا بطل ✨<br>نلتقي قريباً إن شاء الله</p>
+<div class="dots">•••</div>
+</div>
+<div id="supportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);z-index:9999;align-items:center;justify-content:center;padding:16px">
+<div style="background:rgba(255,255,255,0.95);width:100%;max-width:380px;border-radius:18px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+<div style="font-size:40px">💙</div>
+<h3 style="margin:10px 0">شكرا لكم لتواصلكم معنا</h3>
+<p style="line-height:1.9;font-size:15px;color:#334155">لتطوير مدرستنا الذكية ، نرجو ارسال ملاحظاتكم وتنبيهنا على كل ما يطرأ من متغيرات على المناهج الدراسية .</p>
+<button onclick="closeSupportOpenNotes()" style="width:100%;border:0;background:#111;color:#fff;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px">إغلاق</button>
+</div>
+</div>
+<div id="notesModal" style="display:none;position:fixed;inset:0;background:#f8fafc;z-index:10000;padding:16px;overflow:auto">
+<div style="max-width:420px;margin:0 auto">
+<h3 style="text-align:center">✍️ اكتب ملاحظتك</h3>
+<input id="supportName" placeholder="اسمك (اختياري)" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px;box-sizing:border-box;font-size:20px"/>
+<textarea id="supportMsg" placeholder="اكتب ملاحظتك هنا... " style="width:100%;height:180px;padding:12px;border-radius:12px;border:1px solid #ddd;box-sizing:border-box;font-family:inherit;font-size:20px"></textarea>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button id="sendSupportBtn" onclick="sendSupport()" style="flex:1;border:0;background:#16a34a;color:#fff;padding:14px 6px;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px">📤 ارسال</button>
+<button onclick="closeNotesModal()" style="border:0;background:#dc2626;color:#fff;padding:14px 18px;border-radius:12px;cursor:pointer;font-weight:800;font-size:15px">رجوع</button>
+</div>
+</div>
+</div>
+<div id="sentPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20000;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;border-radius:18px;padding:24px 20px;text-align:center;max-width:320px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:18px;font-weight:800;line-height:1.9;color:#111">✅ تم ارسال ملاحظتك بنجاح<br/>شكرا لتواصلك معنا</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var subjectsData = {
+physics:{title:'الفيزياء',icon:'⚡',chColor:'#D6E4FF',chapters:['الفصل 1','الفصل 2','الفصل 3','الفصل 4','الفصل 5','الفصل 6','الفصل 7','الفصل 8','الفصل 9'],pdfs:{'الفصل 1':'https://drive.google.com/file/d/1zPi2dECuw9XIi8uh1JEk3Rw1mTM_FES9/preview','الفصل 2':'https://drive.google.com/file/d/1zEzilSr7d06xXI07yF5Rg9pToG4ttDpD/preview','الفصل 3':'https://drive.google.com/file/d/1FloUJZtdZNmBjCS5etsXAkM315K10gLh/preview','الفصل 4':'https://drive.google.com/file/d/1h2DSyL31N9Obtt2s-urxJfgNU7D24F--/preview','الفصل 5':'https://drive.google.com/file/d/1xaMOjhkk4nLgteSsT5ApxOe1TqV2enBn/preview','الفصل 6':'https://drive.google.com/file/d/1M6LSnejBOJA6ZRzinLMxIkjdBEeuifIk/preview','الفصل 7':'https://drive.google.com/file/d/1vG3jITTK_notJFhKUFovrOMLSJ5-ahzF/preview','الفصل 8':'https://drive.google.com/file/d/16947okAZxOQEqICk1uF6OgUvgtAUBOzP/preview','الفصل 9':'https://drive.google.com/file/d/1mfe3_0LmJQtT7dafxvpH25Cl6X7JBR-o/preview'}},
+chemistry:{title:'الكيمياء',icon:'🧪',chColor:'#D6F0D6',chapters:['الفصل 1','الفصل 2','الفصل 3','الفصل 4','الفصل 5','الفصل 6','الفصل 7','الفصل 8'],pdfs:{'الفصل 1':'https://drive.google.com/file/d/1MvY7rqpRKcJlBS9vNan_zHYIu_bj4lwm/preview','الفصل 2':'https://drive.google.com/file/d/1_2UMKx0ZWzINE-m2e4cxFDkXv8p8eeiv/preview','الفصل 3':'https://drive.google.com/file/d/1lnsX5EU08rMKT6o-whSJCdzVVRufnFN1/preview','الفصل 4':'https://drive.google.com/file/d/1jWBvP1htExPuvWzbf7tPForLEbEiJ0xj/preview','الفصل 5':'https://drive.google.com/file/d/1pUb3TR7H3VMfobTfKjPEMef6Fp_kERwn/preview','الفصل 6':'https://drive.google.com/file/d/1KEKyZR9PUvpTmCAm2BKm0Y59vQOWn9ak/preview','الفصل 7':'https://drive.google.com/file/d/1GCloa9zxxIugKZQpTSEvu8wbdJxtJTM9/preview','الفصل 8':'https://drive.google.com/file/d/178ZU9XYUHlR6dFim5z9nSR-fHokd5VIU/preview'}},
+biology:{title:'الاحياء',icon:'🧬',chColor:'#FFD9E8',chapters:['الفصل 1','الفصل 2','الفصل 3','الفصل 4','الفصل 5'],pdfs:{'الفصل 1':'https://drive.google.com/file/d/11LhSzOO3jfHEgK7yRIhi6cTA9sJ--Q_E/preview','الفصل 2':'https://drive.google.com/file/d/1qmefXTHS6nWeu15qV0NDJ1PjSBohjc_o/preview','الفصل 3':'https://drive.google.com/file/d/1XvY2ACX_IkNbRNfb_foPwX0ulkVLBr4l/preview','الفصل 4':'https://drive.google.com/file/d/1zrhZi8kDGD2HGhGN6pM2PvI2XGsvuZPf/preview','الفصل 5':'https://drive.google.com/file/d/1uLQZoUCsVA-BJRtf3L3691RF9jU93k60/preview'}},
+math:{title:'الرياضيات',icon:'📐',chColor:'#FFF3A8',chapters:['الفصل 1','الفصل 2','الفصل 3','الفصل 4','الفصل 5','الفصل 6'],pdfs:{'الفصل 1':'https://drive.google.com/file/d/1jNN54wbANsasM7yt2nDnP9JMiVET6ZGd/preview','الفصل 2':'https://drive.google.com/file/d/1Pk2wcIR_IyH-IS70fn27FK1QEI3r6Ct1/preview','الفصل 3':'https://drive.google.com/file/d/13xutzq2cmva24J6m_sIJ53kVOsX2jcqC/preview','الفصل 4':'https://drive.google.com/file/d/1rLCERxftmZmg6W2bvvWQHDVMN8yujOxI/preview','الفصل 5':'https://drive.google.com/file/d/1ENgs09v8uk62W0n-ZNhpRMR5ZHUuaSHN/preview','الفصل 6':'https://drive.google.com/file/d/114bJC2fI-Wl4qz5nZzLDJGnj7RmjKiMd/preview'}},
+arabic:{title:'العربي',icon:'📖',chColor:'#FFE2C0',chapters:['الجزء 1','الجزء 2'],pdfs:{'الجزء 1':'https://drive.google.com/file/d/1zL6b5EcWkRZBUdDVi_Sf35SEI2mmDjac/preview','الجزء 2':'https://drive.google.com/file/d/1Vkri7VkCig5KH__pGBWc3yF7_rfUJChL/preview'}},
+english:{title:'الانكليزي',icon:'🔤',chColor:'#E2DBFF',chapters:['Literature','unit 1','unit 2','unit 3','unit 4','unit 5','unit 6','unit 7','unit 8'],pdfs:{'Literature':'https://drive.google.com/file/d/1EGfG5L425CtTinSnqveRZ2NGUu5h6GS6/preview','unit 1':'https://drive.google.com/file/d/1nVe88TsQCtKYJcTyA3Om3DID__xaOkz_/preview','unit 2':'https://drive.google.com/file/d/1U_ZoRMq4IolCsjaSofZdg_AXeLcrpWUR/preview','unit 3':'https://drive.google.com/file/d/1dLV-ayo88q-cDi_s0yHuEGQHyw-w6SDD/preview','unit 4':'https://drive.google.com/file/d/1JieiXDvqSjOiD8RJDP5nhbItFy2I0cFM/preview','unit 5':'https://drive.google.com/file/d/18laERP7rnY9l7TY1vUrjVxqrM6DzFi9-/preview','unit 6':'https://drive.google.com/file/d/1D3clnSpiRwmU-DgROpMyDEIBynMxvkcQ/preview','unit 7':'https://drive.google.com/file/d/1t_tghih7Yt2LU7dmi5WTmo-lXe80mUA6/preview','unit 8':'https://drive.google.com/file/d/1dw39BY37usZV2D4iZkpeyC0Qj4qeUl5e/preview'}},
+islamic:{title:'الاسلامية',icon:'🕌',chColor:'#CFF0CF',chapters:['الوحدة 1','الوحدة 2','الوحدة 3','الوحدة 4','الوحدة 5'],pdfs:{'الوحدة 1':'https://drive.google.com/file/d/1Jg-QCR8_4ydDyXtoha3im_GhFAAzqT49/preview','الوحدة 2':'https://drive.google.com/file/d/1kj-mUbC3bCdNTEqypxmGJMhFU5DLqkU4/preview','الوحدة 3':'https://drive.google.com/file/d/1X6kQkkSp5vzqAbUNqtGnG77FJvLmz359/preview','الوحدة 4':'https://drive.google.com/file/d/1fFMbr3X8_ErUwrKK0N_Ab4mLwI6esgBS/preview','الوحدة 5':'https://drive.google.com/file/d/1rL2h2Ufhr7Z_sWVWc8q_BM0X1O0DyJlD/preview'}},
+french:{title:'الفرنسية',icon:'🇫🇷',chColor:'#FFD6D6',chapters:['unit 1','unit 2','unit 3','unit 4','unit 5','unit 6'],pdfs:{'unit 1':'https://drive.google.com/file/d/1d9KNud--kRf6BejE7aNk_5cFndoSHNEv/preview','unit 2':'https://drive.google.com/file/d/1nTmNRjgXiA5szqfhbatSFYAy2qzvAtej/preview','unit 3':'https://drive.google.com/file/d/1T5XZBY5BUd636OS2cOUwOVYKFvUKkqBi/preview','unit 4':'https://drive.google.com/file/d/17q5Rai_7P2Bu0wvVcTN0FQJCjQcsorV3/preview','unit 5':'https://drive.google.com/file/d/1BHZGS8rR8nwWc5dwkD2Zgd5iY-vYDaZ0/preview','unit 6':'https://drive.google.com/file/d/1vhBr6jAboty64bFwa_ZBgyW3ggsUkGDJ/preview'}}
+};
+function openSubject(key){var secs=document.querySelectorAll('.sec');secs.forEach(function(b){b.classList.remove('active')});if(secs[0])secs[0].classList.add('active');var data=subjectsData[key];document.getElementById('mainPage').style.display='none';document.getElementById('bannerText').style.display='none';document.getElementById('chapterPage').classList.add('show');document.getElementById('chapterTitle').innerHTML=data.title+' '+data.icon;var grid=document.getElementById('chaptersGrid');grid.innerHTML='';data.chapters.forEach(function(name){var btn=document.createElement('button');btn.className='ch';btn.innerText=name;btn.style.background=data.chColor;btn.onclick=function(){grid.querySelectorAll('.ch').forEach(function(c){c.classList.remove('active')});btn.classList.add('active');var pdf=data.pdfs&&data.pdfs[name];if(pdf){openPdf(pdf);}else{alert('الملزمة قريبا - '+name);}};grid.appendChild(btn);});}
+function openPdf(url){document.getElementById('pdfFrame').src=url;document.getElementById('pdfViewer').classList.add('show');document.getElementById('pdfBack').classList.add('show');}
 function closePdf(){document.getElementById('pdfViewer').classList.remove('show');document.getElementById('pdfBack').classList.remove('show');document.getElementById('pdfFrame').src='';}
 function goBack(){document.getElementById('chapterPage').classList.remove('show');document.getElementById('mainPage').style.display='grid';document.getElementById('bannerText').style.display='flex';var secs=document.querySelectorAll('.sec');secs.forEach(function(b){b.classList.remove('active')});if(secs[0])secs[0].classList.add('active');}
 function showExit(){document.getElementById('exitModal').classList.add('show');}
